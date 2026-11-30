@@ -251,7 +251,7 @@ def assemble_file(
 
 def main(argv: Optional[List[str]] = None) -> int:
     parser = argparse.ArgumentParser(
-        description="Two-Pass Hack Assembler (Yuvraj Singh Soni | K=98, Case 2)"
+        description="Two-Pass Hack Assembler (Jitesh Kumar | K=80, Case 2)"
     )
     parser.add_argument("input_asm", type=Path, help="Path to input .asm file")
     parser.add_argument(

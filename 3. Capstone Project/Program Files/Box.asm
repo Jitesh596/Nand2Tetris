@@ -1,12 +1,12 @@
-// Box.asm - Interactive Box Drawing Program
+ // Box.asm - Interactive Box Drawing Program
 // Course: ETCCNT301 - Nand to Tetris I (Capstone Project)
 // Student: Jitesh Kumar | Roll No: 2501010180 | K = 80
 //
 // Personalized Box Geometry:
-//   Starting Row   = K = 98
-//   Height         = 20 pixels (rows 98..117)
-//   Width          = 16 * ((98 % 4) + 1) = 48 pixels (3 words/row)
-//   Start Address  = SCREEN (16384) + 32 * 98 = 19520
+//   Starting Row   = K = 80
+//   Height         = 20 pixels (rows 80..99)
+//   Width          = 16 * ((80 % 4) + 1) = 16 pixels (1 word/row)
+//   Start Address  = SCREEN (16384) + 32 * 80 = 18944
 
 (MAIN_LOOP)
     @KBD
@@ -25,7 +25,7 @@
     M=0             // 0 (0x0000) sets 16 consecutive pixels to white
 
 (FILL_BOX)
-    @19520          // Row 98 start address: 16384 + 32 * 98 = 19520
+    @18944          // Row 80 start address: 16384 + 32 * 80 = 18944
     D=A
     @row_addr
     M=D
@@ -46,7 +46,7 @@
     @col_addr
     M=D             // Start at left edge of current row
 
-    @3              // Words per row = (98 % 4) + 1 = 3 (48 pixels)
+    @1              // Words per row = (80 % 4) + 1 = 1 (16 pixels)
     D=A
     @col_count
     M=D
@@ -55,7 +55,7 @@
     @col_count
     D=M
     @NEXT_ROW
-    D;JEQ           // All 3 words in current row written -> advance row
+    D;JEQ           // All 1 word in current row written -> advance row
 
     @fill_val
     D=M
